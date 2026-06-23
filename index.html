@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Ficticio</title>
+
+  <!-- Bootstrap CSS-->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="encabezado text-center py-5">
+    <div class="container">
+      <h1>Restaurante La Buena Mesa</h1>
+      <p class="lead">Menú digital y sistema de reservas</p>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <!-- Menú-->
+    <section class="mb-5">
+      <div class="text-center mb-4">
+        <h2>Menú del Restaurante</h2>
+        <p>Seleccione una categoría para visualizar los platillos disponibles.</p>
+      </div>
+
+      <div class="text-center mb-4" id="contenedor-filtros">
+        <button type="button" class="btn btn-filtro activo" data-categoria="Todos">Todos</button>
+        <button type="button" class="btn btn-filtro" data-categoria="Entrada">Entradas</button>
+        <button type="button" class="btn btn-filtro" data-categoria="Plato Fuerte">Platos Fuertes</button>
+        <button type="button" class="btn btn-filtro" data-categoria="Postre">Postres</button>
+      </div>
+
+      <div id="contenedor-menu" class="row g-4"></div>
+    </section>
+
+    <!-- Sección 2: Formulario de reservas -->
+    <section class="mb-5">
+      <div class="text-center mb-4">
+        <h2>Formulario de Reservas</h2>
+        <p>Complete los datos solicitados para registrar una reserva.</p>
+      </div>
+
+      <form id="form-reserva" class="formulario-reserva" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="nombre" class="form-label">Nombre completo</label>
+            <input type="text" id="nombre" class="form-control" />
+            <div id="error-nombre" class="error-campo"></div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="correo" class="form-label">Correo electrónico</label>
+            <input type="email" id="correo" class="form-control" />
+            <div id="error-correo" class="error-campo"></div>
+          </div>
+
+          <div class="col-md-4">
+            <label for="fecha" class="form-label">Fecha de reserva</label>
+            <input type="date" id="fecha" class="form-control" />
+            <div id="error-fecha" class="error-campo"></div>
+          </div>
+
+          <div class="col-md-4">
+            <label for="hora" class="form-label">Hora</label>
+            <select id="hora" class="form-select">
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="18:00">18:00</option>
+              <option value="19:00">19:00</option>
+              <option value="20:00">20:00</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="personas" class="form-label">Numero de personas</label>
+            <input type="number" id="personas" class="form-control" min="1" max="20" />
+            <div id="error-personas" class="error-campo"></div>
+          </div>
+
+          <div class="col-12">
+            <label for="comentarios" class="form-label">Comentarios</label>
+            <textarea id="comentarios" class="form-control" rows="3"></textarea>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" id="btn-reservar" class="btn btn-reservar w-100" disabled>
+              Agregar reserva
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- reservas -->
+    <section>
+      <div class="text-center mb-4">
+        <h2>Reservas Registradas</h2>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center tabla-reservas">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Personas</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-reservas"></tbody>
+        </table>
+      </div>
+
+      <div id="resumen" class="resumen-reservas">
+        Total de reservas registradas: 0<br />
+        Total de personas esperadas: 0<br />
+        Reserva con mayor número de personas: Ninguna
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-4">
+    <p>Proyecto academico - Ambiente Web Cliente Servidor</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
