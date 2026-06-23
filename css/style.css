@@ -1,0 +1,197 @@
+:root {
+  /* ─── Paleta de colores del restaurante ─── */
+  --color-primario:    #2C3E50;
+  --color-secundario:  #E67E22;
+  --color-fondo:       #FAF8F5;
+  --color-texto:       #333333;
+  --color-claro:       #FFFFFF;
+  --color-reserva-vip: #FFF3CD;
+  --color-error:       #C0392B;
+
+  --fuente-titulo: 'Playfair Display', serif;
+  --fuente-cuerpo: 'Lato', sans-serif;
+}
+
+/* ─── RESET Y BASE ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+}
+
+.encabezado {
+  background: linear-gradient(rgba(44, 62, 80, 0.92), rgba(44, 62, 80, 0.92));
+  color: var(--color-claro);
+}
+
+.encabezado h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+h2 {
+  color: var(--color-primario);
+  font-weight: 700;
+}
+
+/* ─── BOTONES DE FILTRO ─── */
+.btn-filtro {
+  background-color: var(--color-claro);
+  color: var(--color-primario);
+  border: 2px solid var(--color-secundario);
+  margin: 5px;
+  font-weight: 700;
+}
+
+.btn-filtro:hover,
+.btn-filtro.activo {
+  background-color: var(--color-secundario);
+  color: var(--color-claro);
+}
+
+/* Clase obligatoria solicitada */
+.card-plato {
+  background-color: var(--color-claro);
+  border: 1px solid #ead7c1;
+  border-radius: 15px;
+  padding: 22px;
+  min-height: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-plato:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card-plato h3 {
+  color: var(--color-primario);
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.card-plato .categoria {
+  display: inline-block;
+  background-color: var(--color-secundario);
+  color: var(--color-claro);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+
+.card-plato .precio {
+  color: var(--color-secundario);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+/* ─── FORMULARIO ─── */
+.formulario-reserva {
+  background-color: var(--color-claro);
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #ead7c1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-label {
+  font-weight: 700;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-secundario);
+  box-shadow: 0 0 0 0.2rem rgba(230, 126, 34, 0.25);
+}
+
+.btn-reservar {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+  font-weight: 700;
+  padding: 12px;
+}
+
+.btn-reservar:hover {
+  background-color: var(--color-secundario);
+  color: var(--color-claro);
+}
+
+.btn-reservar:disabled {
+  background-color: #999999;
+  border-color: #999999;
+  cursor: not-allowed;
+}
+
+/* Clase obligatoria solicitada */
+.error-campo {
+  color: var(--color-error);
+  font-size: 0.9rem;
+  margin-top: 5px;
+  min-height: 20px;
+}
+
+/* ─── TABLA ─── */
+.tabla-reservas thead th {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+}
+
+/* Clase obligatoria solicitada */
+.fila-reserva {
+  background-color: var(--color-claro);
+}
+
+.reserva-grande {
+  background-color: var(--color-reserva-vip) !important;
+  font-weight: 700;
+}
+
+/* Clase obligatoria solicitada */
+.resumen-reservas {
+  background-color: var(--color-claro);
+  border-left: 6px solid var(--color-secundario);
+  border-radius: 10px;
+  padding: 18px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+footer {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .encabezado h1 {
+    font-size: 2.2rem;
+  }
+
+  .formulario-reserva {
+    padding: 18px;
+  }
+
+  .btn-filtro {
+    width: 100%;
+    margin: 5px 0;
+  }
+}
